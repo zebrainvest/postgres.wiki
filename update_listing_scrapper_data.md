@@ -8,3 +8,5 @@ Updates `uprn` and `address` columns from `listing_scrapper_data` table (where a
 * postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
 
 The updates are performed iterating trough groups of postcodes, aiming at keeping searches, matching, and updates, small.
+
+A [system cron job](Cron-Jobs) (root user's crontab) runs this stored procedure every two hours.
