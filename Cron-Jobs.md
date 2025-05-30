@@ -1,5 +1,3 @@
-# Cron Jobs
-
 There are two types of cron jobs:
 * system cron jobs (crontab, /etc/cron*/* files), and
 * database pg_cron jobs, handled via the pg_cron extension in the database
