@@ -1,6 +1,6 @@
 # Stored Procedure `update_listing_scrapper_data`
 
-This is a stored procedure in the production [propertytoolkit](DB-propertytoolkit) database.
+This is a [stored procedure](DB-propertytoolkit#stored-procedures) in the production [propertytoolkit](DB-propertytoolkit) database.
 
 Updates `uprn` and `address` columns from `listing_scrapper_data` table (where address is empty/null or uprn is zero or null, and postcode is nonempty) taking these values from matching records from either `price_paid` or `certificates_depc` table, matched via two separate strategies:
 * from postcode + price_paid + year, i.e. (`transactionhistoryprice`, `transactionhistoryyear`) = `price_paid`.(`price_paid`, `date_part('year', sold_date::timestamp)`), provided these values are nonempty and nonzero
