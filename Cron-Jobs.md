@@ -15,7 +15,7 @@ There are many system cron jobs in the [Database server](Servers), this only cov
   * empties the `/root/property/backup_data` folder, and then dumps the propertytoolkit database in compressed custom format (pg_dump -F c) to it, with the name `propertytoolkit_backup_$(date +%Y%m%d).dump`
   * copies the dump to the Archival server, to the `/home/property/crawler_db` folder; it does not delete any files from it.
   * at the time of this writing, each dump is 17GB
-* [update_listing_scrapper_data stored procedure](update_listing_scrapper_data): updates UPRN and address fields in `listing_scrapper_data` table, from matches from `price_paid` or `certificates_depc` using a variety of matching strategies.
+* [update_listing_scrapper_data](update_listing_scrapper_data) stored procedure: updates UPRN and address fields in `listing_scrapper_data` table, from matches from `price_paid` or `certificates_depc` using a variety of matching strategies.
   * `/root/bin/update_listing_scrapper_data &`
   * runs every two hours
   * executes the stored procedure `update_listing_scrapper_data(1000)`
