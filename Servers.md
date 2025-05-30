@@ -1,6 +1,7 @@
 # Servers
 
-The propertytookit 
+The propertytookit database is hosted on a server cluster of a single node, assisted by an archival server with plenty of storage space.
+The database does not have streaming replication, nor database transaction logs backup. A weekly database backup stored in the archival server is handled via a cron job calling [backup_and_rsync.sh](backup_and_rsync-script).
 
 ## Database Server
 
