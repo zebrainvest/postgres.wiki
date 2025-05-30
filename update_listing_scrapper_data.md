@@ -1,4 +1,4 @@
-# Stored Procedure `update_listing_scrapper_data`
+## `update_listing_scrapper_data` Stored Procedure
 
 This is a [stored procedure](DB-propertytoolkit#stored-procedures) in the production [propertytoolkit](DB-propertytoolkit) database.
 
