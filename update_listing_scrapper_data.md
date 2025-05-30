@@ -9,4 +9,4 @@ Updates `uprn` and `address` columns from `listing_scrapper_data` table (where a
 
 The updates are performed iterating trough groups of postcodes, aiming at keeping searches, matching, and updates, small.
 
-A [system cron job](Cron-Jobs) (root user's crontab) runs this stored procedure every two hours.
+A [system cron job](Cron-Jobs#system-cron-jobs) (root user's crontab) runs this stored procedure every two hours.
