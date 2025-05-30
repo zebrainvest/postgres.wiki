@@ -1,6 +1,6 @@
 # Production Database
 
-The production database is called propertytoolkit, and runs in a [PostgreSQL v.15 on Linux](Servers).
+The production database is called propertytoolkit, and runs in a [PostgreSQL v.15 on Linux](Servers#database-server).
 
 At the time of this writing, the database was 125GB large (about half of the size of the disk).
 
