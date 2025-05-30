@@ -53,3 +53,9 @@ The schema of the database can be found in this Github repo, in [schema_dump.sql
 * pp_streets (324,423)
 * pp_towns (1,156)
 * price_paid_data (104,693)
+
+## Stored Procedures
+
+### In public schema
+
+* [update_listing_scrapper_data](update_listing_scrapper_data)
