@@ -8,6 +8,14 @@ The schema of the database can be found in this Github repo, in [schema_dump.sql
 
 ## Tables
 
+The lists of tables below can be re-generated with the following SQL statement:
+
+<pre>SELECT string_agg(
+    format('* %s (%s)', table_name, to_char(get_row_count(format('%s.%s', table_schema, table_name)::regclass), 'FM9,999,999')),
+    E'\n' ORDER BY table_name)
+FROM information_schema.tables
+WHERE table_schema = 'public' AND table_type = 'BASE TABLE'</pre>
+
 ### Schema public
 
 * air_availability (133,636,483)
