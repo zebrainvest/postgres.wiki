@@ -1,4 +1,4 @@
-# System script `backup_and_rsync.sh`
+## System script `backup_and_rsync.sh`
 
 This is located in the PostgreSQL's server, in `/root/backup_and_rsync.sh`, and was created prior to the implementation of this server.
 
