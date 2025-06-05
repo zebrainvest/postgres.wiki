@@ -18,10 +18,10 @@ Updates `uprn` and `address` columns from `listing_scrapper_data` table (where a
 2. loops through a list of (1000 by default) postcode ranges (committing at the end of each loop):
     1. postcode + epc_date + epc_rating, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`lodgement_date`, `current_energy_rating`) - `uprn` here is obtained via `uprn_addresses` match
     2. postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
-    3. same as 3 postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
+    3. same as 2.ii. but matching only partial postcodes (without the Unit component, i.e. the last two letters)
 
 Notes:
-- The updates are performed iterating trough groups of postcodes, aiming at keeping searches, matching, and updates, small.
+- Records are updated only when the the matches produce in a single match, i.e. if a LSD matches two PP different records for a given postcode + price + year, then no update is made; same goes for the other matching strategies.
 - DEPC's UPRN value is often NULL or NaN, but can have multiple records for the same postcode+address, some of them with a UPRN
   - this process obtains the UPRN value from `uprn_addresses` table by joining it with DEPC by postcode and address
   - the `uprn_addresses` table is generated/maintained by the `update_uprn_addresses` stored procedure, which is not run regularly, but should be run every time DEPC tables get updated
