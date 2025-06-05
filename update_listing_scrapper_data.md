@@ -14,9 +14,11 @@ A stored procedure that finds records in `listing_scrapper_data` table (LSD) wit
 This is a [stored procedure](DB-propertytoolkit#stored-procedures) in the production [propertytoolkit](DB-propertytoolkit) database.
 
 Updates `uprn` and `address` columns from `listing_scrapper_data` table (where address is empty/null or uprn is zero or null, and postcode is nonempty) taking these values from matching records from either `price_paid` or `certificates_depc` table, matched via the following sequence of strategies (in order):
-1. from postcode + price_paid + year, i.e. (`transactionhistoryprice`, `transactionhistoryyear`) = `price_paid`.(`price_paid`, `date_part('year', sold_date::timestamp)`), provided these values are nonempty and nonzero
-2. postcode + epc_date + epc_rating, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`lodgement_date`, `current_energy_rating`) - `uprn` here is obtained via `uprn_addresses` match
-3. postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
+1. from postcode + price_paid + year, i.e. (`transactionhistoryprice`, `transactionhistoryyear`) = `price_paid`.(`price_paid`, `date_part('year', sold_date::timestamp)`), provided these values are nonempty and nonzero (commits all changes at the end of the update)
+2. loops through a list of (1000 by default) postcode ranges (committing at the end of each loop):
+    1. postcode + epc_date + epc_rating, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`lodgement_date`, `current_energy_rating`) - `uprn` here is obtained via `uprn_addresses` match
+    2. postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
+    3. same as 3 postcode + epc_current_value + epc_potential_value, i.e. (`epc_date::date`, `epc_rating`) = `certificates_depc`.(`current_energy_efficiency`, `potential_energy_efficiency`) - `uprn` here is obtained via `uprn_addresses` match
 
 Notes:
 - The updates are performed iterating trough groups of postcodes, aiming at keeping searches, matching, and updates, small.
