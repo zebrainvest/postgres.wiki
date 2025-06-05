@@ -18,6 +18,12 @@ There are many system cron jobs in the [Database server](Servers), this only cov
   * runs every two hours
   * executes the stored procedure `update_listing_scrapper_data(1000)`
   * logs its output to `/var/log/cron/update_listing_scrapper_data.log`
+* [update_uprn_addresses](update_uprn_addresses) stored procedure: updates table `uprn_addresses` with new values in `certificates_depc`
+  * `/root/bin/update_uprn_addresses &`
+  * runs at 00:30 every day
+  * executes the stored procedure `update_uprn_addresses(false)`
+  * logs its output to `/var/log/cron/update_uprn_addresses.log`
+
 
 ## pg_cron jobs
 
