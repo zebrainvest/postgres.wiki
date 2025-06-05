@@ -20,5 +20,7 @@ Updates `uprn` and `address` columns from `listing_scrapper_data` table (where a
 
 Notes:
 - The updates are performed iterating trough groups of postcodes, aiming at keeping searches, matching, and updates, small.
-- Currently not using DEPC's UPRN value directly, but rather the one from `uprn_addresses`, which is generated and maintained by the `update_uprn_addresses` stored procedure; this probably needs to be reviewed, as it is not clear at the time of this writing why we're using this instead of the actual source.
+- DEPC's UPRN value is often NULL or NaN, but can have multiple records for the same postcode+address, some of them with a UPRN
+  - this process obtains the UPRN value from `uprn_addresses` table by joining it with DEPC by postcode and address
+  - the `uprn_addresses` table is generated/maintained by the `update_uprn_addresses` stored procedure, which is not run regularly, but should be run every time DEPC tables get updated
 - A [system cron job](Cron-Jobs#system-cron-jobs) (root user's crontab) runs this stored procedure every two hours.
