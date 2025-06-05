@@ -71,4 +71,4 @@ Replace `'public'` in the snippet above with the relevant schema to (re)generate
 ### In public schema
 
 * [update_listing_scrapper_data](update_listing_scrapper_data)
-* [update_uprn_addresses)(update_uprn_addresses)
+* [update_uprn_addresses](update_uprn_addresses)
