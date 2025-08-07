@@ -1,4 +1,4 @@
-## `update_listing_scrapper_data` Stored Procedure
+## `update_uprn_addresses` Stored Procedure
 
 ### Requirement
 
